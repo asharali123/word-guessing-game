@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Password Guessing Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="game-container">
+        <h2>Guess the Word</h2>
+        <form action="/" method="post">
+            {{ form.hidden_tag() }}
+
+            <div>
+                {{ form.password.label }}
+                {{ form.password(class_="password-input") }}
+                {% for msg in form.password.errors %}
+                {% if msg %}
+                <span class="error">{{ msg }}</span>
+                {% endif %}
+                {% endfor %}
+            </div>
+
+            <div>
+                {{ form.submit(class_="submit-button") }}
+            </div>
+        </form>
+        {% with message = get_flashed_messages(with_categories=True)%}
+            {% for category, message in message %}
+                <p class="{{category}}">{{message}}</p>
+            {% endfor %}    
+        {% endwith %}
+        
+    </div>
+</body>
+
+</html>
